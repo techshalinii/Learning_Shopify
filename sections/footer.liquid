@@ -1,0 +1,70 @@
+<footer class="bg-black text-[#DDD0C8] mt-16">
+  <div class="max-w-7xl mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <h2 class="text-2xl font-bold">{{ shop.name }}</h2>
+        <p class="mt-4 text-gray-400">Thank you for shopping with us.</p>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-lg mb-4">Quick Links</h3>
+
+        <ul class="space-y-3">
+          {% for link in linklists.footer.links %}
+            <li>
+              <a
+                href="{{ link.url }}"
+                class="text-gray-400 hover:text-white transition"
+              >
+                {{ link.title }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-lg mb-4">Contact</h3>
+
+        <p class="text-gray-400">
+          {{ settings.store_address }}
+        </p>
+
+        <p class="mt-3">
+          <a
+            href="tel:{{ settings.store_phone }}"
+            class="text-gray-400 hover:text-white"
+          >
+            {{ settings.store_phone }}
+          </a>
+        </p>
+
+        <p class="mt-3">
+          <a
+            href="mailto:{{ settings.store_email }}"
+            class="text-gray-400 hover:text-white"
+          >
+            {{ settings.store_email }}
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-400 mt-10 pt-6 text-center text-gray-400 text-sm">
+      © {{ 'now' | date: '%Y' }}
+      {{ shop.name }}. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Footer"
+    }
+  ]
+}
+{% endschema %}

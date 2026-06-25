@@ -1,44 +1,74 @@
-<div class="flex flex-col items-center my-8">
-    <h1 class="text-3xl font-medium">{{ section.settings.title }}</h1>
-    <div class="max-w-6xl mx-auto my-3">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {% for collection in collections %}
-                {% if collection.all_products_count > 0 %}
-                    <div class='w-full py-6 px-3'>
-                        <div class="border bg-white overflow-hidden">
-                            <a href="{{ collection.url }}">
-                                <div class="h-80 overflow-hidden">
-                                    {%  if collection.featured_image !=blank %}
-                                        {% assign collection_image = collection.featured_image %}
-                                    {%  else %}
-                                        {% assign collection_image = collection.products.first.image %}
-                                    {% endif %}
-                                    <img class="w-full h-full object-cover transition duration-1000 ease-in-out transform:scale-105" src="{{ collection_image | img_url:'medium' }}" alt="{{ collection.title | escape }}">
-                                </div>
-                            </a>
-                            <div class="p-4 bg-gray-100">
-                                <h1 class="text-xl">{{ collection.title }}</h1>
-                            </div>
-                        </div>
-                    </div>
-                {% endif %}
-            {% endfor %}
-        </div>
+<div class="bg-white py-14">
+  <div class="max-w-full ">
+    {% if section.settings.title != blank %}
+      <h2 class="text-center text-3xl md:text-5xl font-bold text-black mb-4">
+        {{ section.settings.title }}
+      </h2>
+    {% endif %}
+
+    {% if section.settings.description != blank %}
+      <p class="text-center text-gray-600 mb-10">
+        {{ section.settings.description }}
+      </p>
+    {% endif %}
+
+    <div class="grid grid-cols-1 md:grid-cols-3 ">
+      {% for collection in collections %}
+        {% if collection.all_products_count > 0 %}
+          {% if collection.featured_image != blank %}
+            {% assign collection_image = collection.featured_image %}
+          {% else %}
+            {% assign collection_image = collection.products.first.featured_image %}
+          {% endif %}
+
+          <a
+            href="{{ collection.url }}"
+            class="group relative overflow-hidden h-[520px] block"
+          >
+            <img
+              src="{{ collection_image | image_url: width: 900 }}"
+              alt="{{ collection.title | escape }}"
+              class="w-full h-full object-cover transition duration-700 group-hover:scale-110"
+              loading="lazy"
+            >
+
+            <!-- Dark overlay -->
+            <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition"></div>
+
+            <!-- Collection Button -->
+            <div class="absolute bottom-6 left-6">
+              <span class="bg-white text-black px-4 py-2 text-lg font-medium">
+                {{ collection.title }}
+              </span>
+            </div>
+          </a>
+        {% endif %}
+      {% endfor %}
     </div>
+  </div>
 </div>
-
-
 
 {% schema %}
 {
-"name":"Template List Collections",
-"settings":[
-   {
-     "type":"text",
-    "id":"title",
-    "default":"Collections",
-    "label":"Title"
+  "name": "Template List Collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Collections",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "default": "Discover our latest products and exclusive collections.",
+      "label": "Description"
     }
-]
+  ],
+  "presets": [
+    {
+      "name": "Template List Collections"
+    }
+  ]
 }
 {% endschema %}

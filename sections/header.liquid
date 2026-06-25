@@ -64,12 +64,12 @@
                 @click.away="{{ link_handle }} = false"
                 class="absolute z-10 -ml-5 mt-5 transform px-2 w-screen max-w-md sm:px-0 lg:ml-0 lg:left-1/2 lg:-translate-x-1/2"
               >
-                <div class="shadow-lg border ring-black ring-opacity-5 overflow-hidden rounded-lg">
+                <div class="shadow-lg border border-gray-200  overflow-hidden rounded-lg">
                   <div class="relative grid gap-6 bg-white px-5 py-6 sm:gap-8 sm:p-8">
                     {% for childlink in link.links %}
-                      <a href="{{ childlink.url }}" class="-m-3 p-3 flex items start rounded-lg hover:bg-gray-100">
+                      <a href="{{ childlink.url }}" class="-m-3 p-3 flex items start rounded-lg text-black hover:text-gray-600">
                         <div class="ml-4">
-                          <p class="text-gray-900 text-base font-medium">
+                          <p class="text-black hover:text-gray-600 text-base font-medium">
                             {{ childlink.title }}
                           </p>
                         </div>
@@ -80,7 +80,7 @@
               </div>
             </div>
           {% else %}
-            <a href="{{ link.url }}" class="text-base text-gray-500 hover:text-gray-900">{{ link.title }}</a>
+            <a href="{{ link.url }}" class="text-base text-black hover:text-gray-600">{{ link.title }}</a>
           {% endif %}
         {% endfor %}
       </nav>
@@ -99,7 +99,7 @@
 
         {% if shop.customer_accounts_enabled %}
           {% if customer %}
-            <a href="{{ routes.account_url }}" class="text-base text-gray-500 hover:text-gray-900">account</a>
+            <a href="{{ routes.account_url }}" class="text-base text-gray-500 hover:text-gray-900">Account</a>
             {{
               'Log out'
               | customer_logout_link
@@ -192,7 +192,7 @@
 
     <!-- Desktop Search -->
     <div
-      class="hidden md:block relative bg-white shadow-xl border-b"
+      class="hidden md:block relative bg-white shadow-sm border-b border-gray-200"
       x-transition:enter="transition ease-out duration-300"
       x-transition:enter-start="-translate-y-full opacity-0"
       x-transition:enter-end="translate-y-0 opacity-100"

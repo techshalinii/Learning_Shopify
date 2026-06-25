@@ -1,11 +1,27 @@
 {
     "sections":{
+        "hero": {
+            "type": "hero",
+            "settings": {}
+    },
         "featured-collection":{
             "type":"featured-collection",
             "settings":{
                 "featured_collection":"all"
             }
-        }
+        },
+        "marquee": {
+            "type": "marquee",
+            "settings": {}
+        },
+        "list-collections": {
+            "type": "template-list-collections"
+        },
+        "contact-form": {
+      "type": "contact-form",
+      "settings": {}
+    }
+
     },
-    "order":["featured-collection"]
+    "order":["hero","featured-collection","marquee","list-collections", "contact-form"]
 }

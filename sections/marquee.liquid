@@ -1,0 +1,114 @@
+<div
+  class="marquee overflow-hidden whitespace-nowrap py-4"
+  style="
+    background: {{ section.settings.background_color }};
+    color: {{ section.settings.text_color }};
+  "
+>
+  <div
+    class="marquee-track flex w-max"
+    style="
+      animation:
+      {% if section.settings.direction == 'left' %}
+        marquee-left
+      {% else %}
+        marquee-right
+      {% endif %}
+      {{ section.settings.speed }}s linear infinite;
+      {% if section.settings.pause_on_hover %}
+        animation-play-state: running;
+      {% endif %}
+    "
+  >
+    {% for i in (1..12) %}
+      <div
+        class="flex items-center shrink-0 mr-16 font-semibold"
+        style="font-size: {{ section.settings.font_size }}px;"
+      >
+        {{ section.settings.text }}
+      </div>
+    {% endfor %}
+
+    {% for i in (1..12) %}
+      <div
+        class="flex items-center shrink-0 mr-16 font-semibold"
+        style="font-size: {{ section.settings.font_size }}px;"
+      >
+        {{ section.settings.text }}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Marquee Text",
+      "default": "Free Shipping • New Arrivals • Shop Now •"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Animation Speed",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "default": 60,
+      "unit": "sec"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size",
+      "min": 14,
+      "max": 40,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#323232"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#DDD0C8"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on Hover",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee"
+    }
+  ]
+}
+{% endschema %}

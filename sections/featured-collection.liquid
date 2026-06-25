@@ -1,49 +1,173 @@
+<link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css">
+<script src="https://unpkg.com/swiper@7/swiper-bundle.min.js" defer></script>
+
+<style>
+  .featured-swiper {
+    padding-bottom: 50px;
+  }
+
+  .featured-swiper .swiper-button-prev,
+.featured-swiper .swiper-button-next {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  top: 50%;
+  transform: translateY(-50%);
+
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+
+.featured-swiper .swiper-button-prev:hover,
+.featured-swiper .swiper-button-next:hover {
+  background: #323232;
+  color: #fff;
+  border-color: #323232;
+}
+
+.featured-swiper .swiper-button-prev::after,
+.featured-swiper .swiper-button-next::after {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.featured-swiper .swiper-button-prev {
+  left: 10px;
+}
+
+.featured-swiper .swiper-button-next {
+  right: 10px;
+}
+
+  .featured-swiper .swiper-pagination {
+    bottom: 0 !important;
+  }
+
+  .featured-swiper .swiper-pagination-bullet-active {
+    background: black !important;
+  }
+</style>
+
 <div class="flex flex-col items-center my-8">
-    <h1 class="text-center text-3xl">{{ section.settings.title }}</h1>
+  <h1 class="text-center text-2xl md:text-4xl my-6 font-bold">
+    {{ section.settings.title }}
+  </h1>
 
-    <div class="max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-            {% for product in section.settings.featured_collection.products limit: section.settings.number_of_products_to_show %}
-                {% render 'product-card', product_product:product  %}
-            {%  else %}
-                {% for item in (1..4) %}
-                    {%  render 'product-card-placeholder' %}
-                {% endfor %}
-            {% endfor %}
-        </div>
+  <p class="text-gray-600 text-center mb-8">
+    {{ section.settings.description }}
+  </p>
+
+  <div class="max-w-7xl w-full mx-auto px-4">
+    <div class="swiper featured-swiper">
+      <div class="swiper-wrapper">
+        {% for product in section.settings.featured_collection.products
+          limit: section.settings.number_of_products_to_show
+        %}
+          <div class="swiper-slide items-center justify-center">
+            {% render 'product-card', product_product: product %}
+          </div>
+
+        {% else %}
+          {% for item in (1..4) %}
+            <div class="swiper-slide">
+              {% render 'product-card-placeholder' %}
+            </div>
+          {% endfor %}
+        {% endfor %}
+      </div>
+
+      <div class="swiper-pagination"></div>
+
+      <div class="swiper-button-prev z-10 rounded-full"></div>
+
+      <div class="swiper-button-next z-10  rounded-full"></div>
     </div>
-
+  </div>
 </div>
 
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      new Swiper('.featured-swiper', {
+        direction: 'horizontal',
+
+        slidesPerView: 1,
+
+        spaceBetween: 20,
+
+        loop: false,
+
+        pagination: {
+          el: '.featured-swiper .swiper-pagination',
+          clickable: true,
+        },
+
+        navigation: {
+          prevEl: '.featured-swiper .swiper-button-prev',
+          nextEl: '.featured-swiper .swiper-button-next',
+        },
+
+        breakpoints: {
+          640: {
+            slidesPerView: 1,
+          },
+
+          768: {
+            slidesPerView: 3,
+          },
+
+          1024: {
+            slidesPerView: 3,
+          },
+        },
+      });
+    } catch (e) {
+      console.log('SwiperJS is not defined');
+    }
+  });
+</script>
 
 {% schema %}
 {
-    "name": "Featured Collection",
-    "settings": [
-        {
-            "type":"text",
-            "id":"title",
-            "default":"Featured Collection",
-            "label":"Title"
-        },
-        {
-            "type":"collection",
-            "id":"featured_collection",
-            "label":"Collection"
-        },
-        {
-            "type":"range",
-            "id":"number_of_products_to_show",
-            "min":4,
-            "max":12,
-            "default":4,
-            "label":"Number of products to show"
-        }
-    ],
-    "presets": [
-        {
-            "name":"Featured Collection"
-        }
-    ]
+  "name": "Featured Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Featured Collection",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "default": "Discover our latest products and exclusive collections.",
+      "label": "Description"
+    },
+    {
+      "type": "collection",
+      "id": "featured_collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "number_of_products_to_show",
+      "min": 4,
+      "max": 12,
+      "default": 4,
+      "label": "Number of products to show"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
 }
 {% endschema %}
